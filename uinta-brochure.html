@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uinta Mountains — Above the World</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Raleway:wght@100;200;300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --pine: #1B3A2D; --spruce: #243B30; --ice: #D8EBF0; --glacier: #A8CDD8;
+  --snow: #F0F4F6; --midnight: #0A0F1A; --alpine: #1A2535; --gold: #B8976A;
+  --sage: #7A9E8A; --stone: #8A9BA8; --sky-blue: #4A7FA0; --pale: #C8D8E0;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--snow); color: var(--midnight); font-family: 'EB Garamond', serif; overflow-x: hidden; }
+
+/* COVER */
+.cover {
+  position: relative; height: 100vh; min-height: 640px;
+  overflow: hidden; background: var(--midnight);
+  display: flex; align-items: flex-end;
+}
+.alpine-sky {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 90% 60% at 40% 0%, rgba(30,50,100,0.8) 0%, transparent 70%),
+    radial-gradient(ellipse 100% 50% at 50% 100%, rgba(10,20,40,1) 0%, transparent 60%),
+    linear-gradient(to bottom, #05081A 0%, #0A1428 40%, #0F1E38 70%, #0A1020 100%);
+}
+.alpine-stars { position: absolute; inset: 0; }
+.alpine-stars::before {
+  content: ''; position: absolute; width: 1.5px; height: 1.5px; border-radius: 50%; background: white;
+  box-shadow: 55px 22px 0 0 rgba(255,255,255,0.85),112px 8px 0 0 rgba(255,255,255,0.6),178px 45px 0 0 rgba(200,220,255,0.9),234px 18px 0 0 rgba(255,255,255,0.5),289px 62px 0 0 rgba(255,255,255,0.8),345px 11px 0 0 rgba(200,220,255,0.7),412px 38px 0 0 rgba(255,255,255,0.6),468px 72px 0 0 rgba(255,255,255,0.9),523px 25px 0 0 rgba(255,255,255,0.5),589px 58px 0 0 rgba(200,220,255,0.8),645px 14px 0 0 rgba(255,255,255,0.7),712px 48px 0 0 rgba(255,255,255,0.6),768px 82px 0 0 rgba(255,255,255,0.9),823px 31px 0 0 rgba(200,220,255,0.5),890px 65px 0 0 rgba(255,255,255,0.8),946px 19px 0 0 rgba(255,255,255,0.7),1012px 52px 0 0 rgba(255,255,255,0.6),1068px 88px 0 0 rgba(200,220,255,0.9),1123px 35px 0 0 rgba(255,255,255,0.5),300px 44px 0 0 rgba(255,255,255,0.85),456px 17px 0 0 rgba(200,220,255,0.7),690px 29px 0 0 rgba(255,255,255,0.4);
+}
+.alpine-stars::after {
+  content: ''; position: absolute; width: 1px; height: 1px; border-radius: 50%; background: white;
+  box-shadow: 33px 44px 0 0 rgba(255,255,255,0.5),99px 77px 0 0 rgba(200,220,255,0.4),166px 21px 0 0 rgba(255,255,255,0.7),244px 55px 0 0 rgba(255,255,255,0.3),322px 89px 0 0 rgba(200,220,255,0.6),400px 33px 0 0 rgba(255,255,255,0.5),478px 67px 0 0 rgba(255,255,255,0.4),556px 11px 0 0 rgba(200,220,255,0.7),634px 45px 0 0 rgba(255,255,255,0.3),712px 79px 0 0 rgba(255,255,255,0.6),790px 23px 0 0 rgba(200,220,255,0.5),868px 57px 0 0 rgba(255,255,255,0.4),946px 91px 0 0 rgba(255,255,255,0.7),1024px 35px 0 0 rgba(200,220,255,0.3),1102px 69px 0 0 rgba(255,255,255,0.6);
+}
+.alpine-milky-way {
+  position: absolute; top: -10%; left: -5%; width: 110%; height: 70%;
+  background: linear-gradient(110deg,transparent 0%,rgba(80,120,200,0.03) 20%,rgba(140,170,240,0.08) 35%,rgba(160,190,255,0.11) 47%,rgba(140,170,240,0.07) 60%,rgba(80,120,180,0.03) 75%,transparent 90%);
+  transform: rotate(-25deg);
+}
+.mountain-silhouette { position: absolute; bottom: 0; left: 0; right: 0; height: 55%; }
+.cover-content { position: relative; z-index: 10; padding: 56px 64px; width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+.cover-eyebrow {
+  font-family: 'Raleway', sans-serif; font-weight: 200; font-size: 10px;
+  letter-spacing: 7px; text-transform: uppercase; color: var(--glacier); margin-bottom: 18px;
+  opacity: 0; animation: alpineRise 1.4s cubic-bezier(0.16,1,0.3,1) forwards 0.3s;
+}
+.cover-title {
+  font-family: 'Libre Baskerville', serif; font-weight: 700;
+  font-size: clamp(52px, 8.5vw, 104px); line-height: 0.9; color: var(--snow); margin-bottom: 6px;
+  opacity: 0; animation: alpineRise 1.4s cubic-bezier(0.16,1,0.3,1) forwards 0.6s;
+}
+.cover-title .serif-italic { font-style: italic; color: var(--glacier); }
+.cover-subtitle {
+  font-size: 21px; font-weight: 400; font-style: italic; color: var(--pale);
+  margin-top: 22px; max-width: 520px; line-height: 1.5;
+  opacity: 0; animation: alpineRise 1.4s cubic-bezier(0.16,1,0.3,1) forwards 0.9s;
+}
+.cover-meta {
+  display: flex; gap: 44px; margin-top: 36px;
+  padding-top: 28px; border-top: 1px solid rgba(168,205,216,0.2);
+  opacity: 0; animation: alpineRise 1.4s cubic-bezier(0.16,1,0.3,1) forwards 1.2s;
+}
+.meta-item label { display: block; font-family: 'Raleway', sans-serif; font-weight: 200; font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--glacier); margin-bottom: 5px; }
+.meta-item span { font-size: 16px; color: var(--ice); }
+@keyframes alpineRise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+/* LIGHT BODY SECTIONS */
+.light-section { background: var(--snow); padding: 80px 64px; max-width: 1100px; margin: 0 auto; }
+.dark-section { background: var(--alpine); padding: 80px 64px; }
+.dark-inner { max-width: 1100px; margin: 0 auto; }
+.section-tag { font-family: 'Raleway', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 6px; text-transform: uppercase; color: var(--sage); margin-bottom: 24px; }
+.dark-section .section-tag { color: var(--glacier); }
+.section-heading { font-family: 'Libre Baskerville', serif; font-size: clamp(32px, 4vw, 50px); font-weight: 700; line-height: 1.08; color: var(--midnight); margin-bottom: 28px; }
+.section-heading em { font-style: italic; color: var(--sky-blue); }
+.dark-section .section-heading { color: var(--snow); }
+.dark-section .section-heading em { color: var(--glacier); }
+.body-text { font-size: 19px; font-weight: 400; line-height: 1.75; color: #4a5560; max-width: 680px; }
+.dark-section .body-text { color: var(--stone); }
+.divider { height: 1px; background: linear-gradient(to right, transparent, rgba(74,127,160,0.25), transparent); margin: 0 64px; }
+
+/* PILLARS */
+.pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(74,127,160,0.15); margin-top: 56px; }
+.pillar { background: var(--snow); padding: 44px 40px; position: relative; border-left: 3px solid transparent; transition: border-color 0.3s ease, background 0.3s ease; }
+.pillar:hover { border-left-color: var(--sky-blue); background: rgba(74,127,160,0.04); }
+.pillar-num { font-family: 'Libre Baskerville', serif; font-size: 80px; font-weight: 700; font-style: italic; color: rgba(74,127,160,0.08); line-height: 1; margin-bottom: -16px; }
+.pillar-tag { font-family: 'Raleway', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: var(--sky-blue); margin-bottom: 8px; }
+.pillar-title { font-family: 'Libre Baskerville', serif; font-size: 22px; font-weight: 700; color: var(--midnight); margin-bottom: 14px; line-height: 1.2; }
+.pillar-text { font-size: 16px; line-height: 1.7; color: #606c78; }
+.pillar-note { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(74,127,160,0.15); font-size: 13px; font-style: italic; color: var(--sky-blue); line-height: 1.5; }
+
+/* ITINERARY */
+.itinerary-wrap { margin-top: 60px; }
+.itin-day { display: grid; grid-template-columns: 140px 1fr; gap: 0; border-top: 1px solid rgba(74,127,160,0.15); padding: 40px 0; }
+.itin-day:last-child { border-bottom: 1px solid rgba(74,127,160,0.15); }
+.itin-day-label { padding-right: 32px; padding-top: 4px; }
+.itin-day-label .day-num { font-family: 'Libre Baskerville', serif; font-size: 52px; font-weight: 700; font-style: italic; color: rgba(74,127,160,0.2); line-height: 1; display: block; }
+.itin-day-label .day-name { font-family: 'Raleway', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--sky-blue); margin-top: 4px; display: block; }
+.itin-body h4 { font-family: 'Libre Baskerville', serif; font-size: 20px; font-weight: 700; color: var(--snow); margin-bottom: 20px; }
+.time-row { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 14px; }
+.t-time { font-family: 'Raleway', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 2px; color: var(--sky-blue); white-space: nowrap; padding-top: 3px; min-width: 80px; }
+.t-desc { font-size: 16px; color: #8A9BA8; line-height: 1.6; }
+
+/* LOGISTICS */
+.logistics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(74,127,160,0.12); margin-top: 56px; }
+.log-item { background: var(--alpine); padding: 30px 28px; }
+.log-item label { display: block; font-family: 'Raleway', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--glacier); margin-bottom: 10px; }
+.log-item p { font-size: 15px; color: var(--pale); line-height: 1.55; }
+
+/* CLOSING */
+.closing { background: var(--pine); padding: 96px 64px; text-align: center; }
+.closing-quote { font-family: 'Libre Baskerville', serif; font-size: clamp(26px, 3.5vw, 44px); font-weight: 400; font-style: italic; color: var(--ice); line-height: 1.35; margin-bottom: 24px; max-width: 700px; margin-left: auto; margin-right: auto; }
+.closing-body { font-size: 17px; color: var(--sage); line-height: 1.7; margin-bottom: 44px; }
+.gear-box { display: inline-block; border: 1px solid rgba(168,205,216,0.3); padding: 26px 52px; font-size: 19px; color: var(--ice); line-height: 1.9; }
+.gear-box strong { font-weight: 600; font-style: italic; color: var(--glacier); }
+footer { background: var(--midnight); padding: 36px 64px; display: flex; justify-content: space-between; align-items: center; }
+.footer-name { font-family: 'Libre Baskerville', serif; font-size: 17px; font-style: italic; color: rgba(208,224,235,0.35); }
+.footer-meta { font-family: 'Raleway', sans-serif; font-weight: 200; font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: rgba(168,205,216,0.3); }
+
+@media (max-width: 700px) {
+  .cover-content { padding: 36px 28px; }
+  .cover-title { font-size: clamp(48px, 14vw, 80px) !important; }
+  .cover-subtitle { font-size: 17px; margin-top: 16px; }
+  .cover-meta { flex-wrap: wrap; gap: 20px; }
+  .cover-meta .meta-item { min-width: 40%; }
+
+  .light-section { padding: 48px 24px; }
+  .dark-section { padding: 48px 24px; }
+  .section-heading { font-size: 28px !important; }
+  .body-text { font-size: 17px; }
+
+  .pillars { grid-template-columns: 1fr; }
+  .pillar { padding: 28px 24px; border-left: none; border-top: 3px solid transparent; }
+  .pillar:hover { border-top-color: var(--sky-blue); border-left-color: transparent; }
+  .pillar-num { font-size: 56px; }
+  .pillar-title { font-size: 20px; }
+  .pillar-text { font-size: 15px; }
+
+  .itin-day { grid-template-columns: 1fr; gap: 8px; }
+  .itin-day-label { display: flex; align-items: center; gap: 12px; padding-right: 0; }
+  .itin-day-label .day-num { font-size: 40px; }
+  .time-row { flex-direction: column; gap: 2px; margin-bottom: 16px; }
+  .t-time { min-width: unset; }
+  .t-desc { font-size: 15px; }
+
+  .logistics { grid-template-columns: 1fr 1fr; }
+  .log-item { padding: 20px 16px; }
+  .log-item p { font-size: 14px; }
+
+  .closing { padding: 52px 24px; }
+  .closing-quote { font-size: 22px !important; }
+  .gear-box { padding: 20px 24px; font-size: 16px; }
+
+  footer { padding: 28px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  .divider { margin: 0 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="alpine-sky"></div>
+  <div class="alpine-stars"></div>
+  <div class="alpine-milky-way"></div>
+  <div class="mountain-silhouette">
+    <svg viewBox="0 0 1200 330" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,330 L0,220 C60,215 100,180 150,140 C200,100 220,95 260,120 C300,145 320,175 370,155 C420,135 440,90 490,70 C540,50 570,60 610,85 C650,110 670,145 720,128 C770,111 790,75 840,58 C890,41 920,55 960,80 C1000,105 1020,138 1070,120 C1120,102 1145,65 1200,55 L1200,330 Z" fill="#0d1828"/>
+      <path d="M0,330 L0,255 C40,250 70,238 100,215 C130,192 150,178 185,165 C220,152 245,158 275,175 C305,192 320,205 355,195 C390,185 410,160 450,142 C490,124 515,120 548,135 C581,150 598,168 635,155 C672,142 692,115 732,98 C772,81 798,85 832,102 C866,119 882,138 918,125 C954,112 974,82 1012,65 C1050,48 1078,55 1110,78 C1142,101 1160,128 1200,118 L1200,330 Z" fill="#0a1420"/>
+      <path d="M0,330 L0,288 C25,285 45,278 68,270 C91,262 108,258 135,265 C162,272 175,282 205,276 C235,270 248,258 278,252 C308,246 328,250 358,260 C388,270 400,278 432,271 C464,264 475,250 508,244 C541,238 562,245 592,256 C622,267 633,278 665,270 C697,262 707,247 741,242 C775,237 797,246 828,258 C859,270 869,280 902,272 C935,264 944,248 978,244 C1012,240 1035,250 1065,263 C1095,276 1104,286 1138,278 C1172,270 1180,253 1200,250 L1200,330 Z" fill="#081018"/>
+      <path d="M0,330 L0,308 C50,305 100,300 160,302 C220,304 270,310 340,308 C410,306 460,298 530,300 C600,302 650,310 720,308 C790,306 840,297 910,300 C980,303 1030,312 1100,309 C1170,306 1185,300 1200,298 L1200,330 Z" fill="rgba(15,35,80,0.6)"/>
+      <line x1="100" y1="318" x2="250" y2="316" stroke="rgba(100,160,220,0.08)" stroke-width="1"/>
+      <line x1="350" y1="320" x2="550" y2="318" stroke="rgba(100,160,220,0.06)" stroke-width="1"/>
+      <line x1="650" y1="316" x2="850" y2="318" stroke="rgba(100,160,220,0.08)" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="cover-content">
+    <p class="cover-eyebrow">A Mother's Day Adventure · High Alpine Utah</p>
+    <h1 class="cover-title">Uinta<br><span class="serif-italic">Mountains</span></h1>
+    <p class="cover-subtitle">Ten thousand feet above the valley floor, where alpine lakes mirror a Bortle Class 2 sky.</p>
+    <div class="cover-meta">
+      <div class="meta-item"><label>Distance</label><span>1.5 hrs from home</span></div>
+      <div class="meta-item"><label>Night Sky</label><span>Bortle Class 2</span></div>
+      <div class="meta-item"><label>Duration</label><span>2 Nights · 3 Days</span></div>
+      <div class="meta-item"><label>Elevation</label><span>10,000–10,700 ft</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="light-section">
+  <p class="section-tag">The Destination</p>
+  <h2 class="section-heading">Alpine dark skies<br><em>with water at your doorstep.</em></h2>
+  <p class="body-text">The Uinta Mountains are the highest east-west mountain range in North America — and from 10,000 feet, the sky is something different entirely. Murdock Basin puts you among over a thousand alpine lakes, the Provo River running past camp, and a Bortle Class 2 sky that reveals structure in the Milky Way invisible from almost anywhere in the lower 48. Just 90 minutes from South Jordan. A world away from everything else.</p>
+</section>
+
+<div class="divider"></div>
+
+<section class="light-section" style="padding-top: 56px;">
+  <p class="section-tag">What We're Doing</p>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <div class="pillar-tag">Astrophotography</div>
+      <div class="pillar-title">Lakes That Mirror the Milky Way</div>
+      <p class="pillar-text">Pyramid Lake in Murdock Basin sits at 9,700 feet with a thousand-foot mountain wall on one side — a natural frame for the galactic core. Mirror Lake's still surface reflects the stars above. At Bortle Class 2, the Milky Way is visible to the naked eye with structural detail that shocks first-time viewers.</p>
+      <p class="pillar-note">Best shots: lake reflections, Bald Mountain Pass wide arches, Milky Way over ridgeline · New moon weekend</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <div class="pillar-tag">Car Camping</div>
+      <div class="pillar-title">Riverside Dispersed in the Pines</div>
+      <p class="pillar-text">Murdock Basin Road dispersed camping sits right off UT-150 with the Provo River running alongside camp. Free, first-come, completely off-grid. Sites are spaced among the pines with fire rings, and the river gives you fresh water all weekend — Katadyn handles the rest.</p>
+      <p class="pillar-note">Murdock Basin Road · Free dispersed · Mirror Lake Recreation Pass $6 · No cell service · Dog-friendly</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <div class="pillar-tag">Hiking</div>
+      <div class="pillar-title">Summit Views & Hidden Lakes</div>
+      <p class="pillar-text">The Uintas are Utah's most dog-friendly mountain range — every trail is open. Bald Mountain reaches 11,943 feet with panoramic views of the entire range. Ruth Lake follows a stream the whole way. Wall Lake offers a dramatic rock wall backdrop. All trailheads within 10 minutes of camp.</p>
+      <p class="pillar-note">Bald Mountain: 2.4 mi / 1,100 ft gain · Ruth Lake: 2 mi easy · Wall Lake: 3.2 mi · All dog-friendly</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">04</div>
+      <div class="pillar-tag">Off-Road</div>
+      <div class="pillar-title">Upper Setting Road & Murdock Basin</div>
+      <p class="pillar-text">Upper Setting Road climbs fast from Mirror Lake Highway through pines and open meadows to Castle Lake — the spur near the end earns its 4WD rating with loose rock and real terrain. Murdock Basin Road threads through high alpine country past Pyramid, Echo, and Hoover Lakes.</p>
+      <p class="pillar-note">Upper Setting Road: moderate 4WD, Rubicon-friendly · Murdock Basin: easy to moderate</p>
+    </div>
+  </div>
+</section>
+
+<div class="dark-section">
+  <div class="dark-inner">
+    <p class="section-tag">The Plan</p>
+    <h2 class="section-heading">Three days.<br><em>All alpine.</em></h2>
+    <div class="itinerary-wrap">
+      <div class="itin-day">
+        <div class="itin-day-label"><span class="day-num">01</span><span class="day-name">Day One · Eve</span></div>
+        <div class="itin-body">
+          <h4>Drive Up & Settle In</h4>
+          <div class="time-row"><span class="t-time">Afternoon</span><span class="t-desc">Depart South Jordan — 90 minutes via I-80 E → US-40 → UT-150. Purchase Mirror Lake Recreation Pass in Kamas ($6).</span></div>
+          <div class="time-row"><span class="t-time">Late PM</span><span class="t-desc">Find dispersed site on Murdock Basin Road alongside the Provo River. Set up camp before dark.</span></div>
+          <div class="time-row"><span class="t-time">After Dark</span><span class="t-desc">First night shoot at Pyramid Lake — get oriented with the sky and test compositions at 9,700 ft elevation.</span></div>
+        </div>
+      </div>
+      <div class="itin-day">
+        <div class="itin-day-label"><span class="day-num">02</span><span class="day-name">Day Two · Full</span></div>
+        <div class="itin-body">
+          <h4>Summit, Off-Road & Prime Night</h4>
+          <div class="time-row"><span class="t-time">Early AM</span><span class="t-desc">Bald Mountain Trail to the 11,943-ft summit. Cool morning air, no crowds, 360° Uinta views.</span></div>
+          <div class="time-row"><span class="t-time">Midday</span><span class="t-desc">Return to camp. Lunch by the river. Rest through midday — temps are mild at elevation.</span></div>
+          <div class="time-row"><span class="t-time">Afternoon</span><span class="t-desc">Drive Upper Setting Road in the Rubicon — through the forest to Castle Lake, 4WD section near the end.</span></div>
+          <div class="time-row"><span class="t-time">Late PM</span><span class="t-desc">Scout Pyramid and Hoover Lakes for photography — identify your compositions before dark.</span></div>
+          <div class="time-row"><span class="t-time">After Dark</span><span class="t-desc">Prime astrophotography session — new moon, 10,000+ feet, no haze. Lake reflection compositions. This is the night.</span></div>
+        </div>
+      </div>
+      <div class="itin-day">
+        <div class="itin-day-label"><span class="day-num">03</span><span class="day-name">Day Three · AM</span></div>
+        <div class="itin-body">
+          <h4>Ruth Lake & Home</h4>
+          <div class="time-row"><span class="t-time">Morning</span><span class="t-desc">Hike to Ruth Lake — stream-side the whole way, wildflowers in early summer, easy and beautiful.</span></div>
+          <div class="time-row"><span class="t-time">Mid-Morning</span><span class="t-desc">Break camp. Drive the full Mirror Lake Scenic Byway westbound — one of Utah's finest drives.</span></div>
+          <div class="time-row"><span class="t-time">Noon</span><span class="t-desc">Back in South Jordan by midday.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="light-section">
+  <p class="section-tag">Details</p>
+  <h2 class="section-heading">Everything<br><em>taken care of.</em></h2>
+  <div class="logistics">
+    <div class="log-item"><label>Distance</label><p>1.5 hrs via I-80 E → US-40 → UT-150</p></div>
+    <div class="log-item"><label>Camping</label><p>Murdock Basin dispersed<br>Provo River at camp · Free</p></div>
+    <div class="log-item"><label>Night Sky</label><p>Bortle Class 2<br>Lake reflections available</p></div>
+    <div class="log-item"><label>Daytime Temps</label><p>Low 60s°F<br>Cool and comfortable all day</p></div>
+    <div class="log-item"><label>Nighttime Temps</label><p>Mid-30s°F<br>Bring warm layers for shooting</p></div>
+    <div class="log-item"><label>Water</label><p>Provo River at camp<br>Katadyn filter — handled</p></div>
+    <div class="log-item"><label>Pass Required</label><p>Mirror Lake Recreation Pass<br>$6 for 3 days · At kiosk in Kamas</p></div>
+    <div class="log-item"><label>Kid Friendly</label><p>Yes — alpine lakes, easy trails,<br>great for all ages</p></div>
+    <div class="log-item"><label>Dog Friendly</label><p>All Uinta trails allow dogs<br>Scout-approved territory</p></div>
+  </div>
+</section>
+
+<div class="closing">
+  <p class="closing-quote">"At 10,000 feet, the sky stops being background — it becomes the entire world."</p>
+  <p class="closing-body">Bortle Class 2 darkness. A mirror lake at your feet. The highest alpine wilderness in Utah, 90 minutes from home.<br>This is where a new camera finds its purpose.</p>
+  <div class="gear-box">
+    <strong>What to bring:</strong> your new camera.<br>
+    Everything else is handled.<br>
+    Emerson and Scout optional.
+  </div>
+</div>
+
+<footer>
+  <span class="footer-name">Uinta Mountains · Mirror Lake Highway · Utah</span>
+  <span class="footer-meta">2 Nights · 3 Days · New Moon Weekend</span>
+</footer>
+</body>
+</html>
